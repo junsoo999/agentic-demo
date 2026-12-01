@@ -39,8 +39,7 @@ def weight_bytes(model: ModelSpec, quant: str) -> int:
 
     Raises ``ValueError`` when ``quant`` is not a key of ``WEIGHT_BITS``.
     """
-    # TODO: implement
-    raise NotImplementedError
+    raise NotImplementedError("weight_bytes")
 
 
 def kv_cache_bytes_per_request(model: ModelSpec, context_len: int) -> int:
@@ -48,8 +47,7 @@ def kv_cache_bytes_per_request(model: ModelSpec, context_len: int) -> int:
 
     Each layer stores a key tensor and a value tensor for every token of the context.
     """
-    # TODO: implement
-    raise NotImplementedError
+    raise NotImplementedError("kv_cache_bytes_per_request")
 
 
 def max_concurrent_requests(model: ModelSpec, device: DeviceSpec, quant: str, context_len: int) -> int:
@@ -57,8 +55,7 @@ def max_concurrent_requests(model: ModelSpec, device: DeviceSpec, quant: str, co
 
     Returns 0 when the weights alone do not fit in device memory.
     """
-    # TODO: implement
-    raise NotImplementedError
+    raise NotImplementedError("max_concurrent_requests")
 
 
 def max_context_len(model: ModelSpec, device: DeviceSpec, quant: str, num_requests: int) -> int:
@@ -66,5 +63,4 @@ def max_context_len(model: ModelSpec, device: DeviceSpec, quant: str, num_reques
 
     Returns 0 when the weights alone do not fit in device memory.
     """
-    # TODO: implement
-    raise NotImplementedError
+    raise NotImplementedError("max_context_len")

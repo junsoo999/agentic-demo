@@ -11,7 +11,7 @@ entire context of a weak model on a one-minute budget.
 
 | Path | Starting state | After the demo |
 |---|---|---|
-| `src/memfit/capacity.py` | Four functions `raise NotImplementedError`; the formulas live in `AGENTS.md` | Implemented |
+| `src/memfit/capacity.py` | Four functions `raise NotImplementedError("<function name>")`, each unique so a one-line edit matches once; the formulas live in `AGENTS.md` | Implemented |
 | `tests/test_capacity.py` | Scenario table S1-S7 and the finished S1 test as a pattern; S2-S7 missing | 7 tests pass |
 
 Never implement these two files while maintaining the template. Only complete them to run or rehearse the demo,
@@ -27,7 +27,7 @@ and restore with `git restore src tests` afterwards. So in the starting state, `
 | Max concurrent requests | `(memory_gib * GIB - weights) // kv_cache_per_request`, or 0 when the weights do not fit |
 | Max context length for N requests | `(memory_gib * GIB - weights) // (N * kv_cache_bytes_per_request(model, 1))`, or 0 when the weights do not fit |
 
-The formula table in `AGENTS.md` is the source of truth. The scenario table in `tests/test_capacity.py` and the
+The formula blocks in `AGENTS.md` are the source of truth. The scenario table in `tests/test_capacity.py` and the
 table in `README.md` must agree with it. The docstrings in `capacity.py` describe behavior only and must not
 contain the formulas or the solution. Change these together.
 

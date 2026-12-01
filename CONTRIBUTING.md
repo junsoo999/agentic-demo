@@ -43,7 +43,7 @@ agentic-demo/
 
 ### 함께 바뀌어야 하는 것들
 
-`AGENTS.md`의 공식 표, `tests/test_capacity.py`의 시나리오 표, `README.md`의 메모리 모델 표는 항상 서로 일치해야 합니다. 하나를 바꾸면 나머지도 같이 갱신합니다. `capacity.py`의 docstring에는 동작 설명만 두고 공식이나 정답 코드를 넣지 않습니다.
+`AGENTS.md`의 공식, `tests/test_capacity.py`의 시나리오 표, `README.md`의 메모리 모델 표는 항상 서로 일치해야 합니다. 하나를 바꾸면 나머지도 같이 갱신합니다. `capacity.py`의 docstring에는 동작 설명만 두고 공식이나 정답 코드를 넣지 않습니다.
 
 ### 변경 검증 방법
 
@@ -85,7 +85,7 @@ agentic-demo/
 ### PR 체크리스트
 
 - [ ] `src/memfit/capacity.py`와 `tests/test_capacity.py`가 미완성 시작 상태 그대로인가?
-- [ ] `AGENTS.md`의 공식 표, 시나리오 표, `README.md`가 서로 일치하는가?
+- [ ] `AGENTS.md`의 공식, 시나리오 표, `README.md`가 서로 일치하는가?
 - [ ] 시나리오 기대값을 임시 복사본 구현으로 검증했는가?
 - [ ] `AGENTS.md`를 바꿨다면 실제 데모 에이전트로 리허설했는가?
 
