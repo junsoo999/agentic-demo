@@ -7,31 +7,43 @@ Two files are unfinished. Everything else is done; do not read or edit it.
 
 | Path | What to do |
 |---|---|
-| `src/memfit/capacity.py` | Fill in the 4 function bodies marked `# TODO: implement`, using the formulas below |
+| `src/memfit/capacity.py` | Fill in the 4 function bodies marked `raise NotImplementedError("<function name>")`, using the formulas below |
 | `tests/test_capacity.py` | Write tests S2-S7 in the same style as the given `test_s1_weight_bytes_fp16` |
 
 ## Formulas
 
-Use these names exactly as they appear in `src/memfit/capacity.py`. Integer math only: `//`, never `/`.
+Each block is Python, already indented for the function body. Copy it exactly, including the 4 leading spaces.
 
-```text
-weight_bytes(model, quant):
-    if quant is not a key of WEIGHT_BITS: raise ValueError(quant)
+`weight_bytes(model, quant)`
+
+```python
+    if quant not in WEIGHT_BITS:
+        raise ValueError(quant)
     return model.num_params * WEIGHT_BITS[quant] // 8
+```
 
-kv_cache_bytes_per_request(model, context_len):
+`kv_cache_bytes_per_request(model, context_len)`
+
+```python
     return 2 * model.num_layers * model.num_kv_heads * model.head_dim * context_len * KV_BYTES_PER_ELEMENT
+```
 
-max_concurrent_requests(model, device, quant, context_len):
+`max_concurrent_requests(model, device, quant, context_len)`
+
+```python
     free = device.memory_gib * GIB - weight_bytes(model, quant)
-    if free < 0: return 0
+    if free < 0:
+        return 0
     return free // kv_cache_bytes_per_request(model, context_len)
+```
 
-max_context_len(model, device, quant, num_requests):
+`max_context_len(model, device, quant, num_requests)`
+
+```python
     free = device.memory_gib * GIB - weight_bytes(model, quant)
-    if free < 0: return 0
-    kv_per_token = kv_cache_bytes_per_request(model, 1)
-    return free // (num_requests * kv_per_token)
+    if free < 0:
+        return 0
+    return free // (num_requests * kv_cache_bytes_per_request(model, 1))
 ```
 
 ## Steps
@@ -39,8 +51,12 @@ max_context_len(model, device, quant, num_requests):
 When the user asks you to complete `memfit`, do these steps in order without stopping to ask.
 
 1. Read `src/memfit/capacity.py` and `tests/test_capacity.py`. Nothing else.
-2. In `src/memfit/capacity.py`, replace each `raise NotImplementedError` with the matching formula above,
-   written as Python. Keep the docstrings.
+2. In `src/memfit/capacity.py`, make 4 edits, one function at a time. In each edit:
+   - `oldString` is only the line `    raise NotImplementedError("<function name>")`, with its 4 leading spaces.
+   - `newString` is the matching formula block above.
+   - Use real line breaks in `newString`. Never type a backslash followed by `n`.
+   - Never put `def` or a docstring in `oldString`. Never use `replaceAll`.
+   - If an edit fails twice, read the file again and use its current text as `oldString`.
 3. In `tests/test_capacity.py`, write one test function per row S2-S7, named `test_s<N>_...`, each with a
    single `assert` on the exact `Expected` value. For S3 use `with pytest.raises(ValueError):`.
 4. Run the tests. They must report `7 passed`. If one fails, fix the function body, never the expected value.
