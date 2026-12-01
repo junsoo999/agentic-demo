@@ -1,6 +1,6 @@
 """Tests for memfit.capacity.
 
-``test_s1_weight_bytes_fp16`` is written for you. Write S2-S6 in the same style, using the exact values below.
+``test_s1_weight_bytes_fp16`` is written for you. Write S2-S7 in the same style, using the exact values below.
 All rows use the ``TINY`` model.
 
 | ID | Function                   | Input                                   | Expected          |
